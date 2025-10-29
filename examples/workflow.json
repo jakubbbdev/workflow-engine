@@ -1,0 +1,77 @@
+{
+  "id": "complex-workflow",
+  "name": "Complex Processing Workflow",
+  "description": "A complex workflow demonstrating parallel execution and dependencies",
+  "tasks": [
+    {
+      "id": "comp1",
+      "name": "Prime Calculation",
+      "type": "compute",
+      "dependencies": [],
+      "config": {
+        "iterations": 5000,
+        "operation": "prime"
+      }
+    },
+    {
+      "id": "comp2",
+      "name": "Fibonacci Calculation",
+      "type": "compute",
+      "dependencies": [],
+      "config": {
+        "iterations": 3000,
+        "operation": "fibonacci"
+      }
+    },
+    {
+      "id": "comp3",
+      "name": "Sqrt Calculation",
+      "type": "compute",
+      "dependencies": [],
+      "config": {
+        "iterations": 4000,
+        "operation": "sqrt"
+      }
+    },
+    {
+      "id": "delay1",
+      "name": "Initial Delay",
+      "type": "delay",
+      "dependencies": [],
+      "config": {
+        "duration": "2s"
+      }
+    },
+    {
+      "id": "trans1",
+      "name": "Transform Data 1",
+      "type": "transform",
+      "dependencies": ["comp1", "comp2"],
+      "config": {
+        "input": "Processing Results",
+        "transform": "uppercase"
+      }
+    },
+    {
+      "id": "trans2",
+      "name": "Transform Data 2",
+      "type": "transform",
+      "dependencies": ["comp3"],
+      "config": {
+        "input": "Math Operations",
+        "transform": "reverse"
+      }
+    },
+    {
+      "id": "final",
+      "name": "Final Processing",
+      "type": "transform",
+      "dependencies": ["delay1", "trans1", "trans2"],
+      "config": {
+        "input": "Workflow Complete",
+        "transform": "repeat"
+      }
+    }
+  ]
+}
+
